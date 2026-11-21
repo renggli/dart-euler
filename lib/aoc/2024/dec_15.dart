@@ -104,9 +104,9 @@ void run(Matrix<String> grid) {
 
 int part1() {
   final grid = Matrix.fromString(
-    DataType.string,
     warehouse,
     columnSplitter: '',
+    type: DataType.string,
   );
   run(grid);
   return gpsSum(grid, boxChar);
@@ -114,13 +114,13 @@ int part1() {
 
 int part2() {
   final grid = Matrix.fromString(
-    DataType.string,
     warehouse
         .replaceAll(wallChar, '$wallChar$wallChar')
         .replaceAll(floorChar, '$floorChar$floorChar')
         .replaceAll(boxChar, '$boxOpenChar$boxCloseChar')
         .replaceAll(robotChar, '$robotChar$floorChar'),
     columnSplitter: '',
+    type: DataType.string,
   );
   run(grid);
   return gpsSum(grid, boxOpenChar);

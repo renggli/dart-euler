@@ -9,10 +9,10 @@ final schematics = input
     .split('\n\n')
     .map(
       (schema) => Matrix.fromString(
-        DataType.boolean,
         schema,
         columnSplitter: '',
         converter: (char) => char == '#',
+        type: DataType.boolean,
       ),
     )
     .toList();
@@ -23,12 +23,12 @@ List<List<int>> profile(bool isKey) => schematics
     .where(
       (schema) => schema
           .row(isKey ? schema.rowCount - 1 : 0)
-          .iterable
+          .values
           .every(identityFunction),
     )
     .map(
       (schema) => schema.columns
-          .map((column) => column.iterable.count(identityFunction) - 1)
+          .map((column) => column.values.count(identityFunction) - 1)
           .toList(),
     )
     .toList();

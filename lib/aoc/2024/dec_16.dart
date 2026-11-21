@@ -6,7 +6,11 @@ import 'package:more/more.dart';
 
 final input = File('lib/aoc/2024/dec_16.txt').readAsStringSync();
 
-final maze = Matrix.fromString(DataType.string, input, columnSplitter: '');
+final maze = Matrix.fromString(
+  input,
+  columnSplitter: '',
+  type: DataType.string,
+);
 final start = maze.rowMajor
     .singleWhere((cell) => cell.value == 'S')
     .also((cell) => Point(cell.row, cell.col));

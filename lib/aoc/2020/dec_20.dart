@@ -1,9 +1,8 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:data/matrix.dart';
+import 'package:data/linear.dart';
 import 'package:data/type.dart';
-import 'package:data/vector.dart';
 import 'package:more/more.dart';
 
 // Warning: Ugly code ahead, solution inspired by others.
@@ -15,27 +14,32 @@ class Tile {
 
   List<Tile> get variations => [
     Tile(title, data),
-    Tile(title, data.flippedVertical),
-    Tile(title, data.flippedHorizontal),
+    Tile(title, data.flippedVertical()),
+    Tile(title, data.flippedHorizontal()),
     Tile(title, data.rotated()),
-    Tile(title, data.rotated().flippedVertical),
-    Tile(title, data.rotated().flippedHorizontal),
-    Tile(title, data.rotated(count: 2)),
-    Tile(title, data.rotated(count: 3)),
+    Tile(title, data.rotated().flippedVertical()),
+    Tile(title, data.rotated().flippedHorizontal()),
+    Tile(title, data.rotated(2)),
+    Tile(title, data.rotated(3)),
   ];
 
-  Tile get withoutEdges =>
-      Tile(title, data.range(1, data.rowCount - 1, 1, data.colCount - 1));
+  Tile get withoutEdges => Tile(
+    title,
+    data.subMatrix(
+      rowStart: 1,
+      rowEnd: data.rowCount - 1,
+      colStart: 1,
+      colEnd: data.colCount - 1,
+    ),
+  );
 
-  bool matchTop(Tile other) => data.rows.first.compare(other.data.rows.last);
+  bool matchTop(Tile other) => data.rows.first == other.data.rows.last;
 
-  bool matchRight(Tile other) =>
-      data.columns.last.compare(other.data.columns.first);
+  bool matchRight(Tile other) => data.columns.last == other.data.columns.first;
 
-  bool matchBottom(Tile other) => data.rows.last.compare(other.data.rows.first);
+  bool matchBottom(Tile other) => data.rows.last == other.data.rows.first;
 
-  bool matchLeft(Tile other) =>
-      data.columns.first.compare(other.data.columns.last);
+  bool matchLeft(Tile other) => data.columns.first == other.data.columns.last;
 
   int count(Matrix<String> pattern) {
     var found = 0;
@@ -65,19 +69,19 @@ final tiles = File('lib/aoc/2020/dec_20.txt')
       (lines) => Tile(
         int.parse(title.matchAsPrefix(lines[0])!.group(1)!),
         Matrix.fromRows(
-          DataType.string,
           lines.sublist(1).map((row) => row.split('')).toList(),
+          type: DataType.string,
         ),
       ),
     )
     .toList();
 final monster = Matrix.fromRows(
-  DataType.string,
   [
     '                  # ',
     '#    ##    ##    ###',
     ' #  #  #  #  #  #   ',
   ].map((row) => row.split('')).toList(),
+  type: DataType.string,
 );
 
 void main() {
@@ -130,12 +134,9 @@ void main() {
     for (var y = miny; y <= maxy; y++) {
       verticals.add(positions[Point(x, y)]!.withoutEdges.data);
     }
-    horizontals.add(Matrix.concatVertical(DataType.string, verticals));
+    horizontals.add(verticals.reduce((a, b) => a.concatVertical(b)));
   }
-  final master = Tile(
-    666,
-    Matrix.concatHorizontal(DataType.string, horizontals).toMatrix(),
-  );
+  final master = Tile(666, horizontals.reduce((a, b) => a.concatHorizontal(b)));
   int count(Matrix<String> data) =>
       data.columnMajor.where((each) => each.value == '#').length;
   final target = master.variations.max(

@@ -11,12 +11,12 @@ final stones = File('lib/aoc/2023/dec_24.txt')
     .map(
       (part) => (
         p: Vector.fromIterable(
-          DataType.float,
           part[0].split(', ').map(double.parse),
+          type: DataType.float,
         ),
         v: Vector.fromIterable(
-          DataType.float,
           part[2].split(', ').map(double.parse),
+          type: DataType.float,
         ),
       ),
     )
@@ -44,7 +44,7 @@ int part1() {
         final ta = intersection2D(a.p, a.p + a.v, b.p, b.p + b.v);
         final tb = intersection2D(b.p, b.p + b.v, a.p, a.p + a.v);
         if (ta >= 0 && tb >= 0) {
-          final i = a.p + a.v * ta;
+          final i = a.p + a.v.scale(ta);
           if (i[0].between(min, max) && i[1].between(min, max)) {
             count++;
           }
@@ -80,37 +80,36 @@ int part2a() {
 // Using linear algebra following this idea:
 // https://www.reddit.com/r/adventofcode/comments/18pnycy/comment/kepu26z/
 int part2b() {
-  Matrix<double> crossMatrix(Vector<double> vector) =>
-      Matrix.fromRows(DataType.float, [
-        [0, -vector[2], vector[1]],
-        [vector[2], 0, -vector[0]],
-        [-vector[1], vector[0], 0],
-      ]);
+  Matrix<double> crossMatrix(Vector<double> vector) => Matrix.fromRows([
+    [0, -vector[2], vector[1]],
+    [vector[2], 0, -vector[0]],
+    [-vector[1], vector[0], 0],
+  ], type: DataType.float);
 
-  final a = Matrix(DataType.float, 6, 6);
-  (crossMatrix(stones[0].v) - crossMatrix(stones[1].v)).copyInto(
-    a.range(0, 3, 0, 3),
+  final a = Matrix.filled(6, 6, 0.0, type: DataType.float);
+  (crossMatrix(stones[0].v) - crossMatrix(stones[1].v)).copy(
+    target: a.subMatrix(rowStart: 0, rowEnd: 3, colStart: 0, colEnd: 3),
   );
-  (crossMatrix(stones[0].v) - crossMatrix(stones[2].v)).copyInto(
-    a.range(3, 6, 0, 3),
+  (crossMatrix(stones[0].v) - crossMatrix(stones[2].v)).copy(
+    target: a.subMatrix(rowStart: 3, rowEnd: 6, colStart: 0, colEnd: 3),
   );
-  (crossMatrix(stones[1].p) - crossMatrix(stones[0].p)).copyInto(
-    a.range(0, 3, 3, 6),
+  (crossMatrix(stones[1].p) - crossMatrix(stones[0].p)).copy(
+    target: a.subMatrix(rowStart: 0, rowEnd: 3, colStart: 3, colEnd: 6),
   );
-  (crossMatrix(stones[2].p) - crossMatrix(stones[0].p)).copyInto(
-    a.range(3, 6, 3, 6),
-  );
-
-  final b = Vector(DataType.float, 6);
-  (stones[1].p.cross(stones[1].v) - stones[0].p.cross(stones[0].v)).copyInto(
-    b.range(0, 3),
-  );
-  (stones[2].p.cross(stones[2].v) - stones[0].p.cross(stones[0].v)).copyInto(
-    b.range(3, 6),
+  (crossMatrix(stones[2].p) - crossMatrix(stones[0].p)).copy(
+    target: a.subMatrix(rowStart: 3, rowEnd: 6, colStart: 3, colEnd: 6),
   );
 
-  final x = a.inverse.mulVector(b);
-  return x.range(0, 3).sum.round();
+  final b = Vector.filled(6, 0.0, type: DataType.float);
+  (stones[1].p.cross(stones[1].v) - stones[0].p.cross(stones[0].v)).copy(
+    target: b.subVector(0, 3),
+  );
+  (stones[2].p.cross(stones[2].v) - stones[0].p.cross(stones[0].v)).copy(
+    target: b.subVector(3, 6),
+  );
+
+  final x = a.solveVector(b);
+  return x.subVector(0, 3).sum.round();
 }
 
 // Using linear algebra following this idea:
@@ -130,12 +129,9 @@ int part2c() {
   final (b, bt) = findPlane(stones[1].p, stones[1].v, stones[3].p, stones[3].v);
   final (c, ct) = findPlane(stones[2].p, stones[2].v, stones[3].p, stones[3].v);
 
-  final w =
-      b.cross(c).mulScalar(at) +
-      c.cross(a).mulScalar(bt) +
-      a.cross(b).mulScalar(ct);
+  final w = b.cross(c).scale(at) + c.cross(a).scale(bt) + a.cross(b).scale(ct);
   final t = a.dot(b.cross(c));
-  final v = w.divScalar(t);
+  final v = w.scale(1 / t);
 
   final w1 = stones[1].v - v;
   final w2 = stones[2].v - v;
@@ -145,9 +141,9 @@ int part2c() {
   final f = ww.dot(stones[1].p.cross(w1));
   final g = stones[1].p.dot(ww);
   final s = ww.dot(ww);
-  final r = w1.mulScalar(e) - w2.mulScalar(f) + ww.mulScalar(g);
+  final r = w1.scale(e) - w2.scale(f) + ww.scale(g);
 
-  return r.divScalar(s).sum.round();
+  return r.scale(1 / s).sum.round();
 }
 
 void main() {

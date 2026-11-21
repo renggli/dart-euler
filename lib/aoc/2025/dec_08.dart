@@ -6,7 +6,7 @@ import 'package:more/more.dart';
 
 final points = File('lib/aoc/2025/dec_08.txt')
     .readAsLinesSync()
-    .map((line) => Vector.fromString(DataType.int32, line, splitter: ','))
+    .map((line) => Vector.fromString(line, splitter: ',', type: DataType.int32))
     .toList();
 
 final edges = points
@@ -16,7 +16,7 @@ final edges = points
       (indices) => Edge.undirected(
         indices.first,
         indices.last,
-        value: points[indices.first].distanceSquared(points[indices.last]),
+        value: points[indices.first].distanceTo(points[indices.last]),
       ),
     )
     .sortedBy((edge) => edge.value)

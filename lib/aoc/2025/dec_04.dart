@@ -4,7 +4,11 @@ import 'dart:math';
 import 'package:data/data.dart';
 
 final input = File('lib/aoc/2025/dec_04.txt').readAsStringSync();
-final grid = Matrix.fromString(DataType.string, input, columnSplitter: '');
+final grid = Matrix.fromString(
+  input,
+  columnSplitter: '',
+  type: DataType.string,
+);
 
 const offsets = [
   Point(-1, -1),
@@ -19,7 +23,7 @@ const offsets = [
 
 List<Point<int>> findRemovable() {
   final result = <Point<int>>[];
-  grid.forEach((r, c, value) {
+  for (final (row: r, col: c, :value) in grid.rowMajor) {
     if (value == '@') {
       var neighbors = 0;
       for (final offset in offsets) {
@@ -30,7 +34,7 @@ List<Point<int>> findRemovable() {
       }
       if (neighbors < 4) result.add(Point(r, c));
     }
-  });
+  }
   return result;
 }
 

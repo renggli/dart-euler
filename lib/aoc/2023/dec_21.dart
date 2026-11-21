@@ -13,10 +13,10 @@ const directions = [
 
 final matrix = File('lib/aoc/2023/dec_21.txt').readAsLinesSync().also(
   (rows) => Matrix.fromPackedRows(
-    DataType.string,
     rows.length,
     rows[0].length,
     rows.expand((line) => line.split('')).toList(),
+    type: DataType.string,
   ),
 );
 final start = matrix.rowMajor
@@ -73,10 +73,10 @@ int part2() {
   }
 
   // Find the polynomial and evaluate it at the right point.
-  return Polynomial<int>.lagrange(
-    DataType.integer,
-    xs: xs.toVector(),
-    ys: ys.toVector(),
+  return Polynomial.interpolate(
+    xs,
+    ys,
+    type: DataType.int64,
   ).evaluate((steps + half) ~/ width);
 }
 
