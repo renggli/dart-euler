@@ -7,10 +7,10 @@ import 'package:more/more.dart';
 
 final data = File('lib/aoc/2023/dec_16.txt').readAsLinesSync().also(
   (rows) => Matrix.fromPackedRows(
-    DataType.string,
     rows.length,
     rows[0].length,
     rows.expand((line) => line.split('')).toList(),
+    type: DataType.string,
   ),
 );
 

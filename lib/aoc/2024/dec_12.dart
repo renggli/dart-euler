@@ -6,7 +6,11 @@ import 'package:data/data.dart';
 import 'package:more/more.dart';
 
 final input = File('lib/aoc/2024/dec_12.txt').readAsStringSync();
-final grid = Matrix.fromString(DataType.string, input, columnSplitter: '');
+final grid = Matrix.fromString(
+  input,
+  columnSplitter: '',
+  type: DataType.string,
+);
 
 const directions = [Point(0, 1), Point(1, 0), Point(0, -1), Point(-1, 0)];
 

@@ -13,16 +13,16 @@ final directions = {
   const Point(0, -1): '<',
 };
 
-final numericKeypad = Matrix.fromRows(DataType.string, [
+final numericKeypad = Matrix.fromRows([
   ['7', '8', '9'],
   ['4', '5', '6'],
   ['1', '2', '3'],
   [' ', '0', 'A'],
-]);
-final directionalKeypad = Matrix.fromRows(DataType.string, [
+], type: DataType.string);
+final directionalKeypad = Matrix.fromRows([
   [' ', '^', 'A'],
   ['<', 'v', '>'],
-]);
+], type: DataType.string);
 
 Point<int> findPosition(Matrix<String> keypad, String key) => keypad.rowMajor
     .where((cell) => cell.value == key)

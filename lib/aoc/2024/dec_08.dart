@@ -7,7 +7,11 @@ import 'package:more/more.dart';
 
 final input = File('lib/aoc/2024/dec_08.txt').readAsStringSync();
 
-final grid = Matrix.fromString(DataType.string, input, columnSplitter: '');
+final grid = Matrix.fromString(
+  input,
+  columnSplitter: '',
+  type: DataType.string,
+);
 final groups = grid.rowMajor
     .where((cell) => cell.value != '.')
     .groupListsBy((cell) => cell.value)

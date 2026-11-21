@@ -6,7 +6,11 @@ import 'package:more/more.dart';
 
 final input = File('lib/aoc/2024/dec_20.txt').readAsStringSync();
 
-final grid = Matrix.fromString(DataType.string, input, columnSplitter: '');
+final grid = Matrix.fromString(
+  input,
+  columnSplitter: '',
+  type: DataType.string,
+);
 final end = grid.rowMajor
     .singleWhere((cell) => cell.value == 'E')
     .also((cell) => Point(cell.row, cell.col));

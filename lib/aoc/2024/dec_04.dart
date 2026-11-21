@@ -4,7 +4,11 @@ import 'dart:math';
 import 'package:data/data.dart';
 
 final input = File('lib/aoc/2024/dec_04.txt').readAsStringSync();
-final grid = Matrix.fromString(DataType.string, input, columnSplitter: '');
+final grid = Matrix.fromString(
+  input,
+  columnSplitter: '',
+  type: DataType.string,
+);
 
 int part1() {
   const word = 'XMAS';

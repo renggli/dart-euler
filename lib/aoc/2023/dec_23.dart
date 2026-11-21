@@ -6,10 +6,10 @@ import 'package:more/more.dart';
 
 final matrix = File('lib/aoc/2023/dec_23.txt').readAsLinesSync().also(
   (rows) => Matrix.fromPackedRows(
-    DataType.string,
     rows.length,
     rows[0].length,
     rows.expand((line) => line.split('')).toList(),
+    type: DataType.string,
   ),
 );
 const start = Point(0, 1);

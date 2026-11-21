@@ -8,18 +8,18 @@ final patterns = File('lib/aoc/2023/dec_13.txt')
     .map((block) => block.split('\n'))
     .map(
       (rows) => Matrix.fromPackedRows(
-        DataType.string,
         rows.length,
         rows[0].length,
         rows.expand((line) => line.split('')).toList(),
+        type: DataType.string,
       ),
     )
     .toList();
 
 int compare(Vector<String> a, Vector<String> b) {
-  assert(a.count == b.count);
+  assert(a.length == b.length);
   var result = 0;
-  for (var i = 0; i < a.count; i++) {
+  for (var i = 0; i < a.length; i++) {
     if (a[i] != b[i]) result++;
   }
   return result;

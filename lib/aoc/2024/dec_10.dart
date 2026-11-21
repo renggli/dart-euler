@@ -5,10 +5,10 @@ import 'package:data/data.dart';
 
 final input = File('lib/aoc/2024/dec_10.txt').readAsStringSync();
 final grid = Matrix.fromString(
-  DataType.int8,
   input,
   columnSplitter: '',
   converter: (input) => input == '.' ? -1 : int.parse(input),
+  type: DataType.int8,
 );
 final starts = grid.rowMajor
     .where((cell) => cell.value == 0)

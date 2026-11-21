@@ -5,10 +5,10 @@ import 'package:more/more.dart';
 
 final data = File('lib/aoc/2023/dec_14.txt').readAsLinesSync().also(
   (rows) => Matrix.fromPackedRows(
-    DataType.string,
     rows.length,
     rows[0].length,
     rows.expand((line) => line.split('')).toList(),
+    type: DataType.string,
   ),
 );
 
@@ -42,19 +42,19 @@ int computeLoad(Matrix<String> matrix) {
 }
 
 int part1() {
-  final matrix = data.toMatrix();
+  final matrix = data.copy();
   tilt(matrix);
   return computeLoad(matrix);
 }
 
 int part2({int cycles = 1000000000}) {
-  final matrix = data.toMatrix();
+  final matrix = data.copy();
   final seen = <String, int>{};
   for (var i = 0; i < cycles; i++) {
     tilt(matrix); // north
-    tilt(matrix.rotated(count: 1)); // west
-    tilt(matrix.rotated(count: 2)); // south
-    tilt(matrix.rotated(count: 3)); // east
+    tilt(matrix.rotated(1)); // west
+    tilt(matrix.rotated(2)); // south
+    tilt(matrix.rotated(3)); // east
     final string = matrix.rowMajor.map((cell) => cell.value).join('');
     final last = seen[string];
     if (last != null) {

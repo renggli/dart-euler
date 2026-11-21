@@ -7,7 +7,11 @@ import 'package:more/more.dart';
 const dirs = <Point<int>>[Point(-1, 0), Point(0, 1), Point(1, 0), Point(0, -1)];
 
 final input = File('lib/aoc/2024/dec_06.txt').readAsStringSync();
-final grid = Matrix.fromString(DataType.string, input, columnSplitter: '');
+final grid = Matrix.fromString(
+  input,
+  columnSplitter: '',
+  type: DataType.string,
+);
 final start = grid.rowMajor
     .singleWhere((cell) => cell.value == '^')
     .also((cell) => Point(cell.row, cell.col));
