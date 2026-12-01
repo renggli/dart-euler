@@ -24,3 +24,11 @@ dependencies:
 dev_dependencies:
   checks: ^0.4.0
   lints: ^6.1.0
+
+dependency_overrides:
+  more:
+    git: https://github.com/renggli/dart-more
+  data:
+    git: https://github.com/renggli/dart-data
+  petitparser:
+    git: https://github.com/petitparser/dart-petitparser
