@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:collection/collection.dart';
+import 'package:data/stats.dart';
 import 'package:more/more.dart';
 
 final exampleInput = <String>[
@@ -34,7 +35,7 @@ int top3product(List<String> data, Comparator<int> comparator) => data
     .sortedByCompare((entry) => entry.value, comparator)
     .take(3)
     .map((entry) => int.parse(entry.key))
-    .reduce((a, b) => a * b);
+    .product();
 
 int part1(List<String> data) => top3product(data, reverseCompare);
 
