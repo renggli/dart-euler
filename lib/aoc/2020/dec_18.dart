@@ -6,7 +6,7 @@ import 'package:petitparser/petitparser.dart';
 Parser<int> createParser(int problem) {
   final builder = ExpressionBuilder<int>();
   builder.primitive(digit().plus().flatten().trim().map(int.parse));
-  builder.group().wrapper(
+  builder.wrapper(
     char('(').trim(),
     char(')').trim(),
     (left, value, right) => value,
