@@ -15,7 +15,7 @@ const pdi = '\u2069';
 final evaluator = () {
   final builder = ExpressionBuilder<int>();
   builder.primitive(digit().plusString().map(int.parse));
-  builder.group().wrapper(char('('), char(')'), (_, value, _) => value);
+  builder.wrapper(char('('), char(')'), (_, value, _) => value);
   builder.group()
     ..left(char('*').trim(), (left, operator, right) => left * right)
     ..left(char('/').trim(), (left, operator, right) => left ~/ right);
