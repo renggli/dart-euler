@@ -35,8 +35,8 @@ Set<Point<int>> floodFill(Point<int> start) {
 List<Set<Point<int>>> areas() {
   final seen = <Point<int>>{};
   final areas = <Set<Point<int>>>[];
-  for (final (:row, :col, value: _) in grid.rowMajor) {
-    final point = Point(row, col);
+  for (final (:row, :column, value: _) in grid.rowMajor) {
+    final point = Point(row, column);
     if (!seen.contains(point)) {
       final area = floodFill(point);
       seen.addAll(area);

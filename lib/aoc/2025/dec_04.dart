@@ -23,7 +23,7 @@ const offsets = [
 
 List<Point<int>> findRemovable() {
   final result = <Point<int>>[];
-  for (final (row: r, col: c, :value) in grid.rowMajor) {
+  for (final (row: r, column: c, :value) in grid.rowMajor) {
     if (value == '@') {
       var neighbors = 0;
       for (final offset in offsets) {

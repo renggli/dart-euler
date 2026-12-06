@@ -17,7 +17,7 @@ dependencies:
   data: ^0.15.2
   meta: ^1.19.0
   more: ^4.8.1
-  petitparser: ^7.1.0
+  petitparser: ^7.3.0
   test: ^1.33.0
   timezone: ^0.11.2
   z3: ^0.1.0

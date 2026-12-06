@@ -88,16 +88,16 @@ int part2b() {
 
   final a = Matrix.filled(6, 6, 0.0, type: DataType.float);
   (crossMatrix(stones[0].v) - crossMatrix(stones[1].v)).copy(
-    target: a.subMatrix(rowStart: 0, rowEnd: 3, colStart: 0, colEnd: 3),
+    target: a.subMatrix(rowStart: 0, rowEnd: 3, columnStart: 0, columnEnd: 3),
   );
   (crossMatrix(stones[0].v) - crossMatrix(stones[2].v)).copy(
-    target: a.subMatrix(rowStart: 3, rowEnd: 6, colStart: 0, colEnd: 3),
+    target: a.subMatrix(rowStart: 3, rowEnd: 6, columnStart: 0, columnEnd: 3),
   );
   (crossMatrix(stones[1].p) - crossMatrix(stones[0].p)).copy(
-    target: a.subMatrix(rowStart: 0, rowEnd: 3, colStart: 3, colEnd: 6),
+    target: a.subMatrix(rowStart: 0, rowEnd: 3, columnStart: 3, columnEnd: 6),
   );
   (crossMatrix(stones[2].p) - crossMatrix(stones[0].p)).copy(
-    target: a.subMatrix(rowStart: 3, rowEnd: 6, colStart: 3, colEnd: 6),
+    target: a.subMatrix(rowStart: 3, rowEnd: 6, columnStart: 3, columnEnd: 6),
   );
 
   final b = Vector.filled(6, 0.0, type: DataType.float);

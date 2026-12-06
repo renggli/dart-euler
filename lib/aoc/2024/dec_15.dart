@@ -28,7 +28,7 @@ const boxChars = [boxChar, boxOpenChar, boxCloseChar];
 
 Point<int> findPoint(Matrix<String> grid, String char) => grid.rowMajor
     .singleWhere((cell) => cell.value == char)
-    .also((cell) => Point(cell.row, cell.col));
+    .also((cell) => Point(cell.row, cell.column));
 
 /// Try to move `start` in the given `direction`, return the possibly updated
 /// `start` position.
@@ -86,7 +86,7 @@ Point<int> tryMove(
 int gpsSum(Matrix<String> grid, String char) {
   var result = 0;
   for (var x = 0; x < grid.rowCount; x++) {
-    for (var y = 0; y < grid.colCount; y++) {
+    for (var y = 0; y < grid.columnCount; y++) {
       if (grid.getUnchecked(x, y) == char) {
         result += 100 * x + y;
       }

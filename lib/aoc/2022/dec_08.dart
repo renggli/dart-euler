@@ -14,9 +14,9 @@ final matrix = Matrix.generate(
 
 bool isVisible(int r, int c) {
   final height = matrix.get(r, c);
-  final up = matrix.col(c).toList().take(r);
+  final up = matrix.column(c).toList().take(r);
   if (up.every((each) => each < height)) return true;
-  final down = matrix.col(c).toList().skip(r + 1);
+  final down = matrix.column(c).toList().skip(r + 1);
   if (down.every((each) => each < height)) return true;
   final left = matrix.row(r).toList().take(c);
   if (left.every((each) => each < height)) return true;
@@ -47,7 +47,7 @@ int score(int r, int c) {
   }
 
   var right = 0;
-  for (var cc = c + 1; cc < matrix.colCount; cc++) {
+  for (var cc = c + 1; cc < matrix.columnCount; cc++) {
     right++;
     if (matrix.get(r, cc) >= height) break;
   }
@@ -58,13 +58,13 @@ int score(int r, int c) {
 void main() {
   assert(
     matrix.rowMajor
-            .map((cell) => isVisible(cell.row, cell.col))
+            .map((cell) => isVisible(cell.row, cell.column))
             .where((cell) => cell)
             .length ==
         1647,
   );
 
   assert(
-    matrix.rowMajor.map((cell) => score(cell.row, cell.col)).max() == 392080,
+    matrix.rowMajor.map((cell) => score(cell.row, cell.column)).max() == 392080,
   );
 }

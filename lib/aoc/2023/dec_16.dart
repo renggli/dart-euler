@@ -54,10 +54,10 @@ int part2() => [
   for (var x = 0; x < data.rowCount; x++)
     (pos: Point(x, 0), dir: const Point(0, 1)),
   for (var x = 0; x < data.rowCount; x++)
-    (pos: Point(x, data.colCount - 1), dir: const Point(0, -1)),
-  for (var y = 0; y < data.colCount; y++)
+    (pos: Point(x, data.columnCount - 1), dir: const Point(0, -1)),
+  for (var y = 0; y < data.columnCount; y++)
     (pos: Point(0, y), dir: const Point(1, 0)),
-  for (var y = 0; y < data.colCount; y++)
+  for (var y = 0; y < data.columnCount; y++)
     (pos: Point(data.rowCount - 1, y), dir: const Point(-1, 0)),
 ].map(solve).max();
 

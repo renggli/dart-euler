@@ -19,8 +19,8 @@ class Tile {
     Tile(title, data.rotated()),
     Tile(title, data.rotated().flippedVertical()),
     Tile(title, data.rotated().flippedHorizontal()),
-    Tile(title, data.rotated(2)),
-    Tile(title, data.rotated(3)),
+    Tile(title, data.rotated(count: 2)),
+    Tile(title, data.rotated(count: 3)),
   ];
 
   Tile get withoutEdges => Tile(
@@ -28,8 +28,8 @@ class Tile {
     data.subMatrix(
       rowStart: 1,
       rowEnd: data.rowCount - 1,
-      colStart: 1,
-      colEnd: data.colCount - 1,
+      columnStart: 1,
+      columnEnd: data.columnCount - 1,
     ),
   );
 
@@ -45,9 +45,9 @@ class Tile {
     var found = 0;
     for (var r = 0; r <= data.rowCount - pattern.rowCount; r++) {
       notFound:
-      for (var c = 0; c <= data.colCount - pattern.colCount; c++) {
+      for (var c = 0; c <= data.columnCount - pattern.columnCount; c++) {
         for (var pr = 0; pr < pattern.rowCount; pr++) {
-          for (var pc = 0; pc < pattern.colCount; pc++) {
+          for (var pc = 0; pc < pattern.columnCount; pc++) {
             if (pattern.get(pr, pc) == '#' && data.get(r + pr, c + pc) != '#') {
               continue notFound;
             }

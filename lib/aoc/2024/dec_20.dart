@@ -13,7 +13,7 @@ final grid = Matrix.fromString(
 );
 final end = grid.rowMajor
     .singleWhere((cell) => cell.value == 'E')
-    .also((cell) => Point(cell.row, cell.col));
+    .also((cell) => Point(cell.row, cell.column));
 
 const directions = [Point(0, 1), Point(1, 0), Point(0, -1), Point(-1, 0)];
 final pathLengths = dijkstraSearch(
@@ -27,12 +27,12 @@ final pathLengths = dijkstraSearch(
 int run(int cheat) {
   var count = 0;
   for (var sx = 1; sx < grid.rowCount - 1; sx++) {
-    for (var sy = 1; sy < grid.colCount - 1; sy++) {
+    for (var sy = 1; sy < grid.columnCount - 1; sy++) {
       final start = Point(sx, sy);
       for (var ex = sx - cheat; ex <= sx + cheat; ex++) {
         for (var ey = sy - cheat; ey <= sy + cheat; ey++) {
           if (!ex.between(1, grid.rowCount - 1)) continue;
-          if (!ey.between(1, grid.colCount - 1)) continue;
+          if (!ey.between(1, grid.columnCount - 1)) continue;
           final cost = (sx - ex).abs() + (sy - ey).abs();
           if (cost > cheat) continue;
           final lengthToStart = pathLengths[start];

@@ -13,7 +13,7 @@ final matrix = File('lib/aoc/2023/dec_23.txt').readAsLinesSync().also(
   ),
 );
 const start = Point(0, 1);
-final stop = Point(matrix.rowCount - 1, matrix.colCount - 2);
+final stop = Point(matrix.rowCount - 1, matrix.columnCount - 2);
 
 const slopes = {
   '^': Point(-1, 0),

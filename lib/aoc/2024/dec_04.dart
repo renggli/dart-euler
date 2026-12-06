@@ -25,7 +25,7 @@ int part1() {
 
   var found = 0;
   for (final direction in directions) {
-    for (final (row: r, col: c, value: _) in grid.rowMajor) {
+    for (final (row: r, column: c, value: _) in grid.rowMajor) {
       var point = Point(r, c);
       final letters = <String>[];
       for (var l = 0; l < word.length; l++) {
@@ -54,7 +54,7 @@ int part2() {
 
   var found = 0;
   for (var r = 1; r < grid.rowCount - 1; r++) {
-    for (var c = 1; c < grid.colCount - 1; c++) {
+    for (var c = 1; c < grid.columnCount - 1; c++) {
       final letters = <String>[];
       for (final direction in directions) {
         letters.add(grid.getUnchecked(r + direction.x, c + direction.y));

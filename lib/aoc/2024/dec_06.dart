@@ -14,7 +14,7 @@ final grid = Matrix.fromString(
 );
 final start = grid.rowMajor
     .singleWhere((cell) => cell.value == '^')
-    .also((cell) => Point(cell.row, cell.col));
+    .also((cell) => Point(cell.row, cell.column));
 
 ListMultimap<Point<int>, int>? run({
   Point<int> obstacle = const Point(-1, -1),

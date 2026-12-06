@@ -5,7 +5,7 @@ import 'package:petitparser/petitparser.dart';
 
 Parser<int> createParser(int problem) {
   final builder = ExpressionBuilder<int>();
-  builder.primitive(digit().plus().flatten().trim().map(int.parse));
+  builder.primitive(digit().plusString().trim().map(int.parse));
   builder.wrapper(
     char('(').trim(),
     char(')').trim(),
@@ -21,7 +21,7 @@ Parser<int> createParser(int problem) {
     builder.group().left(char('+').trim(), (a, op, b) => a + b);
     builder.group().left(char('*').trim(), (a, op, b) => a * b);
   }
-  return builder.build().cast<int>().end();
+  return builder.build().end();
 }
 
 final lines = File('lib/aoc/2020/dec_18.txt').readAsLinesSync();

@@ -21,7 +21,7 @@ final matrix = File('lib/aoc/2023/dec_21.txt').readAsLinesSync().also(
 );
 final start = matrix.rowMajor
     .singleWhere((cell) => cell.value == 'S')
-    .also((cell) => Point(cell.row, cell.col));
+    .also((cell) => Point(cell.row, cell.column));
 
 int part1() {
   var gardens = <Point<int>>{start};
@@ -49,7 +49,7 @@ int part2() {
   final width = matrix.rowCount, half = 1 + matrix.rowCount ~/ 2;
 
   // Assert on the pre-conditions that make this work.
-  assert(matrix.rowCount == matrix.colCount);
+  assert(matrix.rowCount == matrix.columnCount);
   assert((steps + half) % width == 0);
 
   // Collect the points for the square polynomial.

@@ -26,7 +26,7 @@ final directionalKeypad = Matrix.fromRows([
 
 Point<int> findPosition(Matrix<String> keypad, String key) => keypad.rowMajor
     .where((cell) => cell.value == key)
-    .map((cell) => Point(cell.row, cell.col))
+    .map((cell) => Point(cell.row, cell.column))
     .single;
 
 Iterable<String> findPaths(

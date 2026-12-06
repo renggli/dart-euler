@@ -14,7 +14,7 @@ final data = File('lib/aoc/2023/dec_14.txt').readAsLinesSync().also(
 
 void tilt(Matrix<String> matrix) {
   for (var r = 1; r < matrix.rowCount; r++) {
-    for (var c = 0; c < matrix.colCount; c++) {
+    for (var c = 0; c < matrix.columnCount; c++) {
       if (matrix.get(r, c) == 'O') {
         var t = r;
         while (0 < t && matrix.get(t - 1, c) == '.') {
@@ -32,7 +32,7 @@ void tilt(Matrix<String> matrix) {
 int computeLoad(Matrix<String> matrix) {
   var result = 0;
   for (var r = 0; r < matrix.rowCount; r++) {
-    for (var c = 0; c < matrix.colCount; c++) {
+    for (var c = 0; c < matrix.columnCount; c++) {
       if (matrix.get(r, c) == 'O') {
         result += matrix.rowCount - r;
       }
@@ -52,9 +52,9 @@ int part2({int cycles = 1000000000}) {
   final seen = <String, int>{};
   for (var i = 0; i < cycles; i++) {
     tilt(matrix); // north
-    tilt(matrix.rotated(1)); // west
-    tilt(matrix.rotated(2)); // south
-    tilt(matrix.rotated(3)); // east
+    tilt(matrix.rotated(count: 1)); // west
+    tilt(matrix.rotated(count: 2)); // south
+    tilt(matrix.rotated(count: 3)); // east
     final string = matrix.rowMajor.map((cell) => cell.value).join('');
     final last = seen[string];
     if (last != null) {

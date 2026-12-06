@@ -13,10 +13,10 @@ final maze = Matrix.fromString(
 );
 final start = maze.rowMajor
     .singleWhere((cell) => cell.value == 'S')
-    .also((cell) => Point(cell.row, cell.col));
+    .also((cell) => Point(cell.row, cell.column));
 final end = maze.rowMajor
     .singleWhere((cell) => cell.value == 'E')
-    .also((cell) => Point(cell.row, cell.col));
+    .also((cell) => Point(cell.row, cell.column));
 
 const directions = [Point(0, 1), Point(1, 0), Point(0, -1), Point(-1, 0)];
 const costMove = 1;

@@ -16,7 +16,7 @@ final groups = grid.rowMajor
     .where((cell) => cell.value != '.')
     .groupListsBy((cell) => cell.value)
     .values
-    .map((cells) => cells.map((cell) => Point(cell.row, cell.col)));
+    .map((cells) => cells.map((cell) => Point(cell.row, cell.column)));
 
 int part1() {
   final antinodes = <Point<int>>{};

@@ -41,7 +41,9 @@ int run([int offset = 0]) => machines.map((input) {
         .tensor
         .unaryOperation((value) => value.round(), type: DataType.int64),
   );
-  return input.buttons * solution == target ? tokens.dot(solution.col(0)) : 0;
+  return input.buttons * solution == target
+      ? tokens.dot(solution.column(0))
+      : 0;
 }).sum();
 
 int part1() => run();
