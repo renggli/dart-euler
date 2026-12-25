@@ -4,11 +4,15 @@
 .DS_Store
 .idea/
 .opencode/
-.packages
-.pub/
+.vscode/
+*.dart.js*
 *.iml
 bin/.session
+build/
+coverage/
+doc/api/
 lib/aoc/**/*_1.md
 lib/aoc/**/*_2.md
 lib/aoc/**/*.html
 pubspec.lock
+pubspec_overrides.yaml
